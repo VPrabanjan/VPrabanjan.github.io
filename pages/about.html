@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>About | Prabanjan V</title>
+  <link rel="stylesheet" href="../css/style.css"/>
+  <style>
+    /* ABOUT PAGE */
+    .about-section { background: var(--white); }
+    .about-grid { display: grid; grid-template-columns: 1fr 1.5fr; gap: 5rem; align-items: start; }
+
+    .about-left { position: sticky; top: 100px; }
+    .about-visual-card {
+      background: var(--navy); border-radius: 20px; padding: 2.5rem;
+      position: relative; overflow: hidden; margin-bottom: 1.5rem;
+    }
+    .about-visual-card::before {
+      content: ''; position: absolute; top: -40px; right: -40px;
+      width: 150px; height: 150px; background: var(--gold); opacity: 0.1; border-radius: 50%;
+    }
+    .about-visual-card::after {
+      content: ''; position: absolute; bottom: -30px; left: -30px;
+      width: 100px; height: 100px; background: var(--navy-light); opacity: 0.5; border-radius: 50%;
+    }
+    .avc-label { font-family:'JetBrains Mono',monospace; font-size:0.7rem; color:var(--gold-light); letter-spacing:2px; text-transform:uppercase; margin-bottom:1rem; }
+    .avc-quote { font-family:'Playfair Display',serif; font-size:1.3rem; font-weight:700; color:white; line-height:1.6; font-style:italic; position:relative; z-index:1; }
+    .avc-quote::before { content:'\201C'; color:var(--gold); font-size:3.5rem; line-height:0; vertical-align:-0.5rem; }
+
+    .score-cards { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+    .score-card {
+      background: var(--gold); border-radius: 12px; padding: 1.2rem;
+      text-align: center; box-shadow: 0 8px 25px rgba(201,150,42,0.3);
+    }
+    .score-card.dark { background: var(--navy); }
+    .score-big { font-family:'Playfair Display',serif; font-size:2rem; font-weight:900; color:var(--navy); display:block; }
+    .score-card.dark .score-big { color:var(--gold-light); }
+    .score-label { font-size:0.72rem; font-weight:700; color:rgba(13,27,62,0.7); letter-spacing:1px; text-transform:uppercase; margin-top:2px; }
+    .score-card.dark .score-label { color:rgba(255,255,255,0.5); }
+
+    /* Right */
+    .about-right h2 { font-family:'Playfair Display',serif; font-size:2rem; font-weight:900; color:var(--navy); margin-bottom:1.25rem; }
+    .about-right p { font-size:0.95rem; color:var(--text-mid); line-height:1.9; margin-bottom:1.2rem; }
+
+    .detail-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem 2rem; margin: 2rem 0; padding: 2rem; background: var(--cream); border-radius: 12px; border: 1px solid var(--border); }
+    .detail-item {}
+    .dl { font-size:0.7rem; color:var(--text-light); letter-spacing:1px; text-transform:uppercase; margin-bottom:3px; }
+    .dv { font-size:0.9rem; font-weight:600; color:var(--navy); }
+
+    .lang-section { margin-top: 2rem; }
+    .lang-section h4 { font-size:0.8rem; letter-spacing:1.5px; text-transform:uppercase; color:var(--text-light); margin-bottom:1rem; }
+    .lang-chips { display: flex; gap: 0.75rem; }
+    .lang-chip { padding: 6px 18px; border-radius: 20px; font-size:0.85rem; font-weight:600; border:2px solid var(--border); color:var(--navy); }
+    .lang-chip.native { background:var(--gold); border-color:var(--gold); color:var(--navy); }
+
+    .cta-row { display:flex; gap:1rem; margin-top:2.5rem; flex-wrap:wrap; }
+
+    @media(max-width:1024px){ .about-grid{grid-template-columns:1fr; gap:3rem;} .about-left{position:static;} }
+    @media(max-width:768px){ .detail-grid{grid-template-columns:1fr;} }
+  </style>
+</head>
+<body>
+
+<nav>
+  <a href="../index.html" class="nav-logo">P<span>.</span>V</a>
+  <ul class="nav-links">
+    <li><a href="../index.html">Home</a></li>
+    <li><a href="about.html" class="active">About</a></li>
+    <li><a href="skills.html">Skills</a></li>
+    <li><a href="experience.html">Experience</a></li>
+    <li><a href="projects.html">Projects</a></li>
+    <li><a href="education.html">Education</a></li>
+    <li><a href="contact.html" class="nav-cta">Contact</a></li>
+  </ul>
+  <button class="hamburger" id="hamburger"><span></span><span></span><span></span></button>
+</nav>
+<div class="mobile-menu" id="mobileMenu">
+  <a href="../index.html">Home</a>
+  <a href="about.html">About</a>
+  <a href="skills.html">Skills</a>
+  <a href="experience.html">Experience</a>
+  <a href="projects.html">Projects</a>
+  <a href="education.html">Education</a>
+  <a href="contact.html">Contact</a>
+</div>
+
+<div class="page-banner">
+  <div class="page-banner-grid"></div>
+  <div class="page-banner-content">
+    <div class="page-tag">// About Me</div>
+    <h1 class="page-title">Who I <span>Am</span></h1>
+    <p class="page-subtitle">A passionate Data Scientist from Chennai with a love for turning data into decisions.</p>
+  </div>
+</div>
+
+<section class="about-section">
+  <div class="container">
+    <div class="about-grid">
+      <div class="about-left fade-up">
+        <div class="about-visual-card">
+          <div class="avc-label">My Philosophy</div>
+          <div class="avc-quote">Turning raw data into meaningful stories that drive real-world impact.</div>
+        </div>
+        <div class="score-cards">
+          <div class="score-card">
+            <span class="score-big">8.01</span>
+            <div class="score-label">CGPA</div>
+          </div>
+          <div class="score-card dark">
+            <span class="score-big">2026</span>
+            <div class="score-label">Graduating</div>
+          </div>
+          <div class="score-card dark">
+            <span class="score-big">2+</span>
+            <div class="score-label">Projects</div>
+          </div>
+          <div class="score-card">
+            <span class="score-big">4+</span>
+            <div class="score-label">Certs</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="about-right">
+        <h2 class="fade-up">Aspiring Data Scientist from Chennai</h2>
+        <p class="fade-up">I am a final-year B.Tech Information Technology student at Adhiparasakthi College of Engineering with a strong academic record of 8.01 CGPA. My journey in technology started with a curiosity about how data can be used to solve real-world problems.</p>
+        <p class="fade-up">With hands-on internship experience at DLK Software Technologies and ACTE Technologies, I have built a solid foundation in data analytics, machine learning, and AI-assisted development. I love transforming complex datasets into clear, actionable insights.</p>
+        <p class="fade-up">I am actively learning cutting-edge AI technologies and looking for opportunities where I can apply my analytical thinking and contribute meaningfully while continuing to grow as a professional.</p>
+
+        <div class="detail-grid fade-up">
+          <div class="detail-item">
+            <div class="dl">Full Name</div>
+            <div class="dv">Prabanjan V</div>
+          </div>
+          <div class="detail-item">
+            <div class="dl">Location</div>
+            <div class="dv">Chennai, Tamil Nadu</div>
+          </div>
+          <div class="detail-item">
+            <div class="dl">Degree</div>
+            <div class="dv">B.Tech – Information Technology</div>
+          </div>
+          <div class="detail-item">
+            <div class="dl">Graduation</div>
+            <div class="dv">2026</div>
+          </div>
+          <div class="detail-item">
+            <div class="dl">Email</div>
+            <div class="dv">prabanjanvicram2005@gmail.com</div>
+          </div>
+          <div class="detail-item">
+            <div class="dl">Phone</div>
+            <div class="dv">+91 6369267175</div>
+          </div>
+          <div class="detail-item">
+            <div class="dl">LinkedIn</div>
+            <div class="dv"><a href="https://www.linkedin.com/in/VPrabanjan" target="_blank" style="color:var(--gold);text-decoration:none;">linkedin.com/in/VPrabanjan</a></div>
+          </div>
+          <div class="detail-item">
+            <div class="dl">GitHub</div>
+            <div class="dv"><a href="https://github.com/VPrabanjan" target="_blank" style="color:var(--gold);text-decoration:none;">github.com/VPrabanjan</a></div>
+          </div>
+        </div>
+
+        <div class="lang-section fade-up">
+          <h4>Languages</h4>
+          <div class="lang-chips">
+            <span class="lang-chip native">Tamil (Native)</span>
+            <span class="lang-chip">English</span>
+          </div>
+        </div>
+
+        <div class="cta-row fade-up">
+          <a href="projects.html" class="btn-primary">View Projects</a>
+          <a href="contact.html" class="btn-outline">Hire Me</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-copy">© 2026 <span>Prabanjan V</span> · Data Scientist</div>
+  <div class="footer-social">
+    <a href="mailto:prabanjanvicram2005@gmail.com" class="social-btn">✉</a>
+    <a href="https://www.linkedin.com/in/VPrabanjan" target="_blank" class="social-btn">in</a>
+    <a href="https://github.com/VPrabanjan" target="_blank" class="social-btn">⚙</a>
+  </div>
+</footer>
+<script src="../js/main.js"></script>
+</body>
+</html>

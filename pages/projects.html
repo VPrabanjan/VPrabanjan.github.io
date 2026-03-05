@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Projects | Prabanjan V</title>
+  <link rel="stylesheet" href="../css/style.css"/>
+  <style>
+    .projects-section { background: var(--cream); }
+    .projects-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 2rem; }
+
+    .project-card {
+      background: var(--white); border: 1px solid var(--border);
+      border-radius: 18px; overflow: hidden; transition: all 0.35s;
+    }
+    .project-card:hover { transform: translateY(-8px); box-shadow: 0 20px 60px rgba(13,27,62,0.13); }
+
+    .proj-header {
+      background: var(--navy); padding: 2.5rem 2rem 2rem;
+      position: relative; overflow: hidden;
+    }
+    .proj-header::after {
+      content: ''; position: absolute; bottom: -40px; right: -40px;
+      width: 130px; height: 130px; border-radius: 50%;
+      background: rgba(201,150,42,0.12);
+    }
+    .proj-emoji { font-size: 3rem; display: block; margin-bottom: 1rem; }
+    .proj-period {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.7rem; color: var(--gold-light); letter-spacing: 1px; margin-bottom: 0.5rem;
+    }
+    .proj-title { font-family:'Playfair Display',serif; font-size:1.3rem; font-weight:900; color:white; line-height:1.3; position:relative; z-index:1; }
+
+    .proj-body { padding: 1.75rem 2rem 2rem; }
+    .proj-desc { font-size:0.9rem; color:var(--text-mid); line-height:1.8; margin-bottom:1.5rem; }
+
+    .proj-tags { display:flex; flex-wrap:wrap; gap:6px; margin-bottom:1.75rem; }
+    .proj-tag {
+      background: var(--gold-pale); color: var(--gold);
+      border: 1px solid rgba(201,150,42,0.3);
+      font-size: 0.72rem; padding: 3px 12px; border-radius: 20px; font-weight: 600;
+    }
+
+    .proj-footer { display:flex; align-items:center; justify-content:space-between; padding-top:1.25rem; border-top:1px solid var(--border); }
+    .proj-links { display:flex; gap:0.75rem; }
+    .proj-link {
+      display: flex; align-items: center; gap: 6px;
+      font-size: 0.82rem; font-weight: 600;
+      text-decoration: none; color: var(--navy-mid);
+      padding: 7px 16px; border-radius: 7px;
+      border: 1px solid var(--border); transition: all 0.2s;
+    }
+    .proj-link:hover { background:var(--navy); color:white; border-color:var(--navy); }
+    .proj-link.primary { background:var(--gold); color:var(--navy); border-color:var(--gold); }
+    .proj-link.primary:hover { background:var(--gold-light); }
+
+    .proj-status { font-size:0.75rem; font-weight:700; padding:4px 12px; border-radius:20px; }
+    .status-done { background:rgba(42,143,95,0.1); color:#2a8f5f; border:1px solid rgba(42,143,95,0.25); }
+    .status-wip { background:rgba(201,150,42,0.1); color:var(--gold); border:1px solid rgba(201,150,42,0.25); }
+
+    /* Web tech stack callout */
+    .tech-callout {
+      background: var(--navy); border-radius: 16px; padding: 2rem 2.5rem;
+      margin-top: 3rem; display: flex; align-items: center; justify-content: space-between; gap: 2rem;
+    }
+    .tc-left h3 { font-family:'Playfair Display',serif; font-size:1.2rem; color:white; margin-bottom:0.4rem; }
+    .tc-left p { font-size:0.85rem; color:rgba(255,255,255,0.5); }
+    .tc-badges { display:flex; gap:0.75rem; flex-wrap:wrap; }
+    .tc-badge { background:rgba(255,255,255,0.07); border:1px solid rgba(255,255,255,0.12); color:rgba(255,255,255,0.75); font-size:0.78rem; padding:5px 14px; border-radius:20px; font-weight:600; }
+
+    @media(max-width:900px){ .projects-grid{grid-template-columns:1fr;} }
+    @media(max-width:600px){ .tech-callout{flex-direction:column;} }
+  </style>
+</head>
+<body>
+<nav>
+  <a href="../index.html" class="nav-logo">P<span>.</span>V</a>
+  <ul class="nav-links">
+    <li><a href="../index.html">Home</a></li>
+    <li><a href="about.html">About</a></li>
+    <li><a href="skills.html">Skills</a></li>
+    <li><a href="experience.html">Experience</a></li>
+    <li><a href="projects.html" class="active">Projects</a></li>
+    <li><a href="education.html">Education</a></li>
+    <li><a href="contact.html" class="nav-cta">Contact</a></li>
+  </ul>
+  <button class="hamburger" id="hamburger"><span></span><span></span><span></span></button>
+</nav>
+<div class="mobile-menu" id="mobileMenu">
+  <a href="../index.html">Home</a><a href="about.html">About</a><a href="skills.html">Skills</a>
+  <a href="experience.html">Experience</a><a href="projects.html">Projects</a>
+  <a href="education.html">Education</a><a href="contact.html">Contact</a>
+</div>
+
+<div class="page-banner">
+  <div class="page-banner-grid"></div>
+  <div class="page-banner-content">
+    <div class="page-tag">// Featured Projects</div>
+    <h1 class="page-title">My <span>Work</span></h1>
+    <p class="page-subtitle">Real-world projects built with machine learning, web technologies, and data science.</p>
+  </div>
+</div>
+
+<section class="projects-section">
+  <div class="container">
+    <div class="projects-grid">
+
+      <!-- Project 1 -->
+      <div class="project-card fade-up">
+        <div class="proj-header">
+          <span class="proj-emoji">👗</span>
+          <div class="proj-period">Feb 2026 – Mar 2026</div>
+          <div class="proj-title">Skintone & Body Measurement Based Dress Recommendation Using Machine Learning</div>
+        </div>
+        <div class="proj-body">
+          <p class="proj-desc">
+            A machine learning system that analyzes a user's skin tone (via image processing) and body measurements to automatically recommend the most suitable dress styles, colors, and fits. The system uses CNN for skin tone detection and KNN/collaborative filtering for personalized fashion recommendations tailored to each individual's unique physical attributes.
+          </p>
+          <div class="proj-tags">
+            <span class="proj-tag">Machine Learning</span>
+            <span class="proj-tag">Python</span>
+            <span class="proj-tag">Image Processing</span>
+            <span class="proj-tag">CNN</span>
+            <span class="proj-tag">KNN</span>
+            <span class="proj-tag">Recommendation System</span>
+            <span class="proj-tag">OpenCV</span>
+          </div>
+          <div class="proj-footer">
+            <div class="proj-links">
+              <a href="https://github.com/VPrabanjan" target="_blank" class="proj-link primary">⚙ GitHub</a>
+            </div>
+            <span class="proj-status status-done">✓ Completed</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Project 2 -->
+      <div class="project-card fade-up">
+        <div class="proj-header">
+          <span class="proj-emoji">🌐</span>
+          <div class="proj-period">Jan 2026 – Mar 2026</div>
+          <div class="proj-title">Personal Portfolio Website</div>
+        </div>
+        <div class="proj-body">
+          <p class="proj-desc">
+            A fully responsive, multi-page professional portfolio website built from scratch using HTML5, CSS3, and JavaScript. Features smooth CSS animations, Flexbox and Grid layouts, Google Fonts typography, mobile-first responsive design, and a clean Navy & Gold professional design system to showcase skills, projects, and experience.
+          </p>
+          <div class="proj-tags">
+            <span class="proj-tag">HTML5</span>
+            <span class="proj-tag">CSS3</span>
+            <span class="proj-tag">JavaScript</span>
+            <span class="proj-tag">CSS Animations</span>
+            <span class="proj-tag">Flexbox</span>
+            <span class="proj-tag">Grid Layout</span>
+            <span class="proj-tag">Google Fonts</span>
+          </div>
+          <div class="proj-footer">
+            <div class="proj-links">
+              <a href="https://github.com/VPrabanjan" target="_blank" class="proj-link primary">⚙ GitHub</a>
+            </div>
+            <span class="proj-status status-done">✓ Completed</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Tech Callout -->
+    <div class="tech-callout fade-up">
+      <div class="tc-left">
+        <h3>This Portfolio — Built with Pure Web Tech</h3>
+        <p>No frameworks. No libraries. Just clean HTML5, CSS3 & JavaScript.</p>
+      </div>
+      <div class="tc-badges">
+        <span class="tc-badge">HTML5</span>
+        <span class="tc-badge">CSS3</span>
+        <span class="tc-badge">JavaScript</span>
+        <span class="tc-badge">CSS Animations</span>
+        <span class="tc-badge">Flexbox / Grid</span>
+        <span class="tc-badge">Google Fonts</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-copy">© 2026 <span>Prabanjan V</span> · Data Scientist</div>
+  <div class="footer-social">
+    <a href="mailto:prabanjanvicram2005@gmail.com" class="social-btn">✉</a>
+    <a href="https://www.linkedin.com/in/VPrabanjan" target="_blank" class="social-btn">in</a>
+    <a href="https://github.com/VPrabanjan" target="_blank" class="social-btn">⚙</a>
+  </div>
+</footer>
+<script src="../js/main.js"></script>
+</body>
+</html>

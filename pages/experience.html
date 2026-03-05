@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Experience | Prabanjan V</title>
+  <link rel="stylesheet" href="../css/style.css"/>
+  <style>
+    .exp-section { background: var(--white); }
+    .timeline-wrap { max-width: 800px; margin: 0 auto; position: relative; }
+    .timeline-wrap::before {
+      content: ''; position: absolute; left: 28px; top: 0; bottom: 0;
+      width: 2px; background: linear-gradient(to bottom, var(--gold), rgba(201,150,42,0.1));
+    }
+    .tl-item { display: flex; gap: 2rem; margin-bottom: 3rem; position: relative; }
+    .tl-left { flex-shrink: 0; display: flex; flex-direction: column; align-items: center; }
+    .tl-dot {
+      width: 58px; height: 58px; border-radius: 50%;
+      background: var(--navy); border: 3px solid var(--gold);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.4rem; position: relative; z-index: 1;
+      box-shadow: 0 0 0 6px rgba(201,150,42,0.1);
+      transition: transform 0.3s;
+    }
+    .tl-item:hover .tl-dot { transform: scale(1.1); }
+
+    .tl-card {
+      flex: 1; background: var(--cream); border: 1px solid var(--border);
+      border-radius: 16px; padding: 2rem;
+      transition: all 0.3s; position: relative; overflow: hidden;
+    }
+    .tl-card::before {
+      content: ''; position: absolute; top: 0; left: 0; bottom: 0;
+      width: 3px; background: linear-gradient(to bottom, var(--gold), var(--navy-light));
+      border-radius: 2px 0 0 2px;
+    }
+    .tl-item:hover .tl-card { box-shadow: 0 10px 35px rgba(13,27,62,0.1); border-color: rgba(201,150,42,0.3); transform: translateX(4px); }
+
+    .tl-badge {
+      display: inline-flex; align-items: center; gap: 6px;
+      background: rgba(201,150,42,0.12); border: 1px solid rgba(201,150,42,0.3);
+      color: var(--gold); font-size: 0.7rem; font-weight: 700;
+      padding: 3px 10px; border-radius: 20px; letter-spacing: 1px; text-transform: uppercase;
+      margin-bottom: 0.75rem;
+    }
+    .tl-company { font-family:'Playfair Display',serif; font-size:1.4rem; font-weight:900; color:var(--navy); margin-bottom:0.35rem; }
+    .tl-meta { display:flex; gap:1.5rem; margin-bottom:1rem; flex-wrap:wrap; }
+    .tl-meta-item { display:flex; align-items:center; gap:6px; font-size:0.8rem; color:var(--text-light); }
+    .tl-desc { font-size:0.9rem; color:var(--text-mid); line-height:1.8; }
+    .tl-highlight {
+      display: inline-flex; align-items: center; gap: 6px;
+      background: rgba(42,143,95,0.1); border:1px solid rgba(42,143,95,0.25);
+      color: #2a8f5f; font-size:0.8rem; font-weight:600;
+      padding: 4px 12px; border-radius: 20px; margin-top:1rem;
+    }
+
+    /* currently badge */
+    .badge-current {
+      position: absolute; top: 1.2rem; right: 1.2rem;
+      background: #2a8f5f; color: white;
+      font-size:0.7rem; font-weight:700; padding:4px 10px; border-radius:20px;
+      letter-spacing:1px;
+      display: flex; align-items: center; gap: 5px;
+    }
+    .badge-current::before { content:'●'; animation:pulse 1.5s infinite; font-size:0.5rem; }
+    @keyframes pulse{0%,100%{opacity:1}50%{opacity:0.3}}
+
+    @media(max-width:600px){ .timeline-wrap::before{left:20px;} .tl-dot{width:44px;height:44px;font-size:1rem;} .tl-item{gap:1rem;} }
+  </style>
+</head>
+<body>
+<nav>
+  <a href="../index.html" class="nav-logo">P<span>.</span>V</a>
+  <ul class="nav-links">
+    <li><a href="../index.html">Home</a></li>
+    <li><a href="about.html">About</a></li>
+    <li><a href="skills.html">Skills</a></li>
+    <li><a href="experience.html" class="active">Experience</a></li>
+    <li><a href="projects.html">Projects</a></li>
+    <li><a href="education.html">Education</a></li>
+    <li><a href="contact.html" class="nav-cta">Contact</a></li>
+  </ul>
+  <button class="hamburger" id="hamburger"><span></span><span></span><span></span></button>
+</nav>
+<div class="mobile-menu" id="mobileMenu">
+  <a href="../index.html">Home</a><a href="about.html">About</a><a href="skills.html">Skills</a>
+  <a href="experience.html">Experience</a><a href="projects.html">Projects</a>
+  <a href="education.html">Education</a><a href="contact.html">Contact</a>
+</div>
+
+<div class="page-banner">
+  <div class="page-banner-grid"></div>
+  <div class="page-banner-content">
+    <div class="page-tag">// Work Experience</div>
+    <h1 class="page-title">My <span>Journey</span></h1>
+    <p class="page-subtitle">Professional experience that shaped my skills and passion for data science.</p>
+  </div>
+</div>
+
+<section class="exp-section">
+  <div class="container">
+    <div class="section-header fade-up">
+      <div class="section-tag">Career Timeline</div>
+      <h2 class="section-title">Work <span>Experience</span></h2>
+      <div class="section-line"></div>
+    </div>
+
+    <div class="timeline-wrap">
+      <!-- ACTE (current) -->
+      <div class="tl-item fade-up">
+        <div class="tl-left"><div class="tl-dot">💻</div></div>
+        <div class="tl-card">
+          <span class="badge-current">Current</span>
+          <div class="tl-badge">Internship</div>
+          <div class="tl-company">ACTE Technologies</div>
+          <div class="tl-meta">
+            <span class="tl-meta-item">📅 Jan 2026 – Present</span>
+            <span class="tl-meta-item">📍 Chennai, Tamil Nadu</span>
+          </div>
+          <div class="tl-desc">
+            Actively learning and developing real-world data science skills. The internship covers Python for data analysis, machine learning algorithms, model building, data visualization using Power BI and Matplotlib, and working on live data projects that mirror industry scenarios.
+          </div>
+          <div class="tl-highlight">⚡ Currently in progress — building ML & analytics skills</div>
+        </div>
+      </div>
+
+      <!-- DLK -->
+      <div class="tl-item fade-up">
+        <div class="tl-left"><div class="tl-dot">🏢</div></div>
+        <div class="tl-card">
+          <div class="tl-badge">Internship</div>
+          <div class="tl-company">DLK Software Technologies</div>
+          <div class="tl-meta">
+            <span class="tl-meta-item">📅 Jan 2024 – Feb 2024</span>
+            <span class="tl-meta-item">📍 Chennai, Tamil Nadu</span>
+          </div>
+          <div class="tl-desc">
+            Led the development of the company's core product, implementing new features and performance optimizations. The work resulted in a 40% increase in user engagement, demonstrating the direct impact of thoughtful feature development and technical improvements on business outcomes.
+          </div>
+          <div class="tl-highlight">🚀 Increased user engagement by 40%</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-copy">© 2026 <span>Prabanjan V</span> · Data Scientist</div>
+  <div class="footer-social">
+    <a href="mailto:prabanjanvicram2005@gmail.com" class="social-btn">✉</a>
+    <a href="https://www.linkedin.com/in/VPrabanjan" target="_blank" class="social-btn">in</a>
+    <a href="https://github.com/VPrabanjan" target="_blank" class="social-btn">⚙</a>
+  </div>
+</footer>
+<script src="../js/main.js"></script>
+</body>
+</html>
